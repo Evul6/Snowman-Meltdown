@@ -2,6 +2,7 @@ import random
 import game_logic
 from ascii_art import STAGES
 
+
 # List of secret words
 WORDS = ["python", "git", "github", "snowman", "meltdown"]
 
