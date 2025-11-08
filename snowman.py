@@ -1,24 +1,11 @@
 import random
-from ascii_art import STAGES
+
 import game_logic
 
 
 
 
-def display_game_state(mistakes, secret_word, guessed_letters):
-    # Display the snowman stage for the current number of mistakes.
-    print(STAGES[mistakes])
-    # Build a display version of the secret word.
-    display_word = ""
-    for letter in secret_word:
-        if letter in guessed_letters:
-            display_word += letter + " "
-        else:
-            display_word += "_ "
-    print("Word: ", display_word)
-    print("Guessed letters: ", " ".join(guessed_letters))
-    print("Mistakes: ", mistakes, "/ 3")
-    print("\n")
+
 
 
 def play_game():
@@ -31,7 +18,7 @@ def play_game():
     print("Guess the word before the snowman melts!\n")
     
     while True:
-        display_game_state(mistakes, secret_word, guessed_letters)
+        game_logic.display_game_state(mistakes, secret_word, guessed_letters)
         
         # Check win condition
         if all(letter in guessed_letters for letter in secret_word):
